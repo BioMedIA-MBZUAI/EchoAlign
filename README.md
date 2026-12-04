@@ -1,18 +1,61 @@
-# EchoAlign
+<h1>
+  <a href="https://biomedia-mbzuai.github.io/EchoAlign/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/echoalign-logo-dark.svg"><img alt="EchoAlign logo" src="assets/logo/echoalign-logo.svg" height="44" align="absmiddle"></picture></a>
+  EchoAlign: Echocardiography foundation model with multilevel report alignment
+</h1>
 
-[![Preprint](https://img.shields.io/badge/Preprint-arXiv-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.27517)
-[![Weights](https://img.shields.io/badge/Weights-Hugging%20Face-FFD21E)](https://huggingface.co/EchoAlign/EchoAlign)
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-blue.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
-[![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](#installation)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.6.0-EE4C2C?logo=pytorch&logoColor=white)](#installation)
+<p align="center">
+  <b><a href="https://ahmedatefahmedaly.github.io/">Ahmed Aly</a><sup>1</sup></b>,
+  Darya Taratynova<sup>1</sup>,
+  <a href="https://meclotfi.github.io/">Lotfi Abdelkrim Mecharbat</a><sup>1</sup>,
+  Roman A. Sandler<sup>2</sup>,
+  Joseph Z. Sokol<sup>2</sup>,
+  Joshua Penn<sup>2</sup>,
+  <a href="https://dkfz.de/en/medical-image-computing/our-team">Klaus H. Maier-Hein</a><sup>3</sup>,
+  <a href="https://www.numansaeed.com">Numan Saeed</a><sup>1,§</sup>,
+  <a href="https://mbzuai.ac.ae/study/faculty/mohammad-yaqub/">Mohammad Yaqub</a><sup>1,§</sup>
+</p>
 
-## Abstract
+<p align="center">
+  <sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Abu Dhabi, UAE<br>
+  <sup>2</sup>iCardio.ai, Los Angeles, CA, USA<br>
+  <sup>3</sup>German Cancer Research Center (DKFZ), Heidelberg, Germany<br>
+  <sup>§</sup>These authors jointly supervised this work.
+</p>
+
+<p>
+  <a href="https://biomedia-mbzuai.github.io/EchoAlign/"><img alt="Project website" src="https://img.shields.io/badge/Website-Project%20page-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://huggingface.co/EchoAlign/EchoAlign"><img alt="Weights on Hugging Face" src="https://img.shields.io/badge/Weights-Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black"></a>
+  <a href="https://arxiv.org/abs/2611.27517"><img alt="Preprint on arXiv" src="https://img.shields.io/badge/Preprint-arXiv%202611.27517-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white"></a>
+</p>
+
+## 🔥 Latest updates
+
+- 🎉 **2026-11-24:** Code and [project website](https://biomedia-mbzuai.github.io/EchoAlign/) released.
+- 📄 **2026-11-24:** Preprint on [arXiv](https://arxiv.org/abs/2611.27517) and model weights on [Hugging Face](https://huggingface.co/EchoAlign/EchoAlign).
+
+## 📄 Abstract
 
 Echocardiography assesses the structure and function of the heart. Cardiologists read each study across several standard views and report the findings visible in those views by cardiac structure. AI foundation models can learn to analyze these studies from clinical reports, reducing annotation burden and supporting clinical interpretation. However, existing models are trained by pairing each video with the full clinical report, including structures and findings its view does not show. This mismatch lets a model associate a finding with incidental or spurious signals rather than its visual evidence, which limits accuracy, anatomical grounding and clinical trust. Here we introduce EchoAlign, a vision-language foundation model developed on 2.87 million echocardiographic videos and images from 159 clinical centers. EchoAlign aligns each cardiac structure, video and study with its report text, and a visibility matrix restricts supervision to the views that actually depict each structure. We compare it with five public foundation models on 0.47 million test videos across ten unseen external datasets from more than 25 clinical centers. EchoAlign achieves the highest mean AUROC of 0.890 (95% CI, 0.881 to 0.897) for classification and the highest mean quadratic weighted kappa of 0.530 (95% CI, 0.511 to 0.544) for severity grading. Across 62 clinical findings, EchoAlign provides one model that detects findings, grades their severity, estimates measurements and segments cardiac structures.
 
-## Model weights
+## ✨ Highlights
 
-![EchoAlign pipeline: a video encoder and a study transformer aligned with a text encoder at the video, structure, and study levels](assets/echoalign_pipeline.png)
+- **Multilevel report alignment:** EchoAlign aligns each cardiac structure, video and study with its own report text.
+- **Visibility-aware supervision:** a visibility matrix restricts supervision to the views that actually depict each structure.
+- **Large-scale development:** 2.87 million echocardiographic videos and images from 159 clinical centers.
+- **External evaluation:** compared with five public foundation models on 0.47 million test videos across ten unseen external datasets from more than 25 clinical centers.
+- **Highest mean performance:** mean AUROC of 0.890 (95% CI, 0.881 to 0.897) for classification and mean quadratic weighted kappa of 0.530 (95% CI, 0.511 to 0.544) for severity grading.
+- **One model, 62 findings:** detects findings, grades their severity, estimates measurements and segments cardiac structures.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/figures/architecture-dark.svg">
+    <img alt="EchoAlign architecture: a video encoder and a study transformer aligned with a text encoder through video, video-structure, study and study-structure losses" src="assets/figures/architecture-light.svg" width="100%">
+  </picture>
+</p>
+
+## 🚀 Getting started
+
+### <a id="model-weights"></a>📦 Model weights
 
 All model weights are in one file:
 
@@ -24,7 +67,7 @@ Counts are parameters. The PCA (principal component analysis) bases are fitted a
 
 After you complete the [installation](#installation), create the folder with `mkdir -p weights` and save the file as `weights/EchoAlign.pt`.
 
-## Installation
+### <a id="installation"></a>🛠️ Installation
 
 The code was tested with Python 3.10 in a Conda environment, PyTorch 2.6.0, and ffmpeg.
 
@@ -66,7 +109,7 @@ To set up the environment, follow these steps:
 
    On AMD GPUs, PyTorch also reports ROCm devices through `torch.cuda`.
 
-## Baseline models
+## 🫀 Baseline models
 
 The evaluation benchmarks EchoAlign against five published models: **EchoPrime**, **PanEcho**, **EchoCLIP**, **EchoJEPA**, and **EchoFM**.
 EchoJEPA and EchoFM are video encoders without a text encoder or task heads, so they are evaluated by linear probing only, not zero-shot.
@@ -74,14 +117,14 @@ Their official code is included as Git submodules in `models/`. See [BASELINES.m
 
 For the parameter count of each baseline, see [Model size](BASELINES.md#model-size) in BASELINES.md.
 
-## Datasets
+## 🗂️ Datasets
 
 The paper evaluates EchoAlign on both private and public datasets. The private dataset is an in-house cohort and is not shared.
 See [DATASETS.md](DATASETS.md) for the public datasets, access instructions, and manifest file formats.
 
 The paper's MIMIC-IV-Echo labels are built from [MIMIC-IV-Echo v1.0](https://physionet.org/content/mimic-iv-echo/1.0/).
 
-## Evaluate the models
+## <a id="evaluate-the-models"></a>🧪 Evaluate the models
 
 The paper evaluates every model in three ways, all on frozen encoders:
 
@@ -149,7 +192,7 @@ A failed step does not stop the others. Each script also runs on its own; run it
 
 To compute the metrics and reproduce each result in the paper, see [RESULTS.md](RESULTS.md).
 
-### Individual analyses
+### 🔬 Individual analyses
 
 The notebooks in `notebooks/` show the main functions on example data. To analyze your own results, point them at the files that `scripts/run.py` writes:
 
@@ -158,11 +201,11 @@ The notebooks in `notebooks/` show the main functions on example data. To analyz
 - `03_evaluation_and_analysis.ipynb`: AUROC with cluster-bootstrap confidence intervals and model comparisons.
 - `04_segmentation.ipynb`: EchoAlign's patch-token map for one frame and a linear segmentation head.
 
-## License
+## ⚖️ License
 
 [CC BY-NC 4.0](LICENSE).
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @misc{aly2026echoalignechocardiographyfoundationmodel,
@@ -175,3 +218,9 @@ The notebooks in `notebooks/` show the main functions on example data. To analyz
       url={https://arxiv.org/abs/2611.27517},
 }
 ```
+
+<p align="center">
+  <a href="https://mbzuai.ac.ae"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/partners/mbzuai-dark.svg"><img alt="MBZUAI" src="assets/partners/mbzuai.svg" height="48"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://mbzuai-biomedia.com/"><img alt="BioMedIA lab" src="assets/partners/biomedia.png" height="30"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://icardio.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/partners/icardio-dark.png"><img alt="iCardio.ai" src="assets/partners/icardio.png" height="48"></picture></a>
+</p>
