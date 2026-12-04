@@ -1,15 +1,16 @@
-<h1>
-  <a href="https://biomedia-mbzuai.github.io/EchoAlign/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/echoalign-logo-dark.svg"><img alt="EchoAlign logo" src="assets/logo/echoalign-logo.svg" height="44" align="absmiddle"></picture></a>
-  EchoAlign: Echocardiography foundation model with multilevel report alignment
-</h1>
+<p align="center">
+  <a href="https://biomedia-mbzuai.github.io/EchoAlign/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/echoalign-logo-dark.svg"><img alt="EchoAlign logo" src="assets/logo/echoalign-logo.svg" height="88"></picture></a>
+</p>
+
+<h1 align="center">EchoAlign: Echocardiography foundation model with multilevel report alignment</h1>
 
 <p align="center">
   <b><a href="https://ahmedatefahmedaly.github.io/">Ahmed Aly</a><sup>1</sup></b>,
-  Darya Taratynova<sup>1</sup>,
+  <a href="https://daryataratynova.github.io/">Darya Taratynova</a><sup>1</sup>,
   <a href="https://meclotfi.github.io/">Lotfi Abdelkrim Mecharbat</a><sup>1</sup>,
-  Roman A. Sandler<sup>2</sup>,
-  Joseph Z. Sokol<sup>2</sup>,
-  Joshua Penn<sup>2</sup>,
+  <a href="https://scholar.google.com/citations?hl=en&user=cI4h1s0AAAAJ&view_op=list_works&sortby=pubdate">Roman A. Sandler</a><sup>2</sup>,
+  <a href="https://josephzsokol.com/">Joseph Z. Sokol</a><sup>2</sup>,
+  <a href="https://www.icardio.ai/team">Joshua Penn</a><sup>2</sup>,
   <a href="https://dkfz.de/en/medical-image-computing/our-team">Klaus H. Maier-Hein</a><sup>3</sup>,
   <a href="https://www.numansaeed.com">Numan Saeed</a><sup>1,§</sup>,
   <a href="https://mbzuai.ac.ae/study/faculty/mohammad-yaqub/">Mohammad Yaqub</a><sup>1,§</sup>
