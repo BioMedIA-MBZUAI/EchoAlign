@@ -309,6 +309,7 @@ pre.code .c { color: var(--ink-3); } pre.code .k { color: var(--accent); } pre.c
   .brand { font-size: 0; gap: 0; }
   .navlinks { gap: 0; margin: 0 auto; }
   .navlinks a { padding: 6px 7px; font-size: 12.5px; }
+  #navlinks a[href^="blog"] { display: none; }
 }
 /* narrow screens: keep the stage at desktop scale (readable labels) and scroll it sideways */
 @media (max-width: 900px) {
